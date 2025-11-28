@@ -614,7 +614,7 @@ const Home = () => {
                 ctx.beginPath();
                 ctx.moveTo(size * 0.12, 0);
                 ctx.lineTo(length, 0);
-                ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 + Math.random() * 0.5})`;
+                ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.1 + Math.random() * 0.5) + ')';
                 ctx.lineWidth = 1 + Math.random();
                 ctx.stroke();
                 ctx.rotate(-angle);
