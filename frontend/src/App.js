@@ -551,7 +551,7 @@ const Home = () => {
                     ctx.lineTo(cx, cy);
                 }
                 
-                ctx.strokeStyle = `rgba(140, 40, 40, ${0.15 + Math.random() * 0.2})`;
+                ctx.strokeStyle = 'rgba(140, 40, 40, ' + (0.15 + Math.random() * 0.2) + ')';
                 ctx.lineWidth = width;
                 ctx.lineCap = 'round';
                 ctx.stroke();
