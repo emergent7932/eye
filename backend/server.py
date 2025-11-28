@@ -70,15 +70,41 @@ EYE_DISEASE_6_CLASSES = [
 ]
 
 def mock_cnn_prediction(model_type: str) -> tuple:
-    """Mock CNN model prediction - simulates real model inference"""
+    """Mock CNN model prediction - simulates real model inference with realistic patterns"""
     classes = OCT_8_CLASSES if model_type == "oct_8class" else EYE_DISEASE_6_CLASSES
     
-    # Generate realistic confidence scores
-    confidences = [random.random() * 0.3 for _ in classes]
-    top_idx = random.randint(0, len(classes) - 1)
-    confidences[top_idx] = random.uniform(0.75, 0.98)
+    # Create realistic disease probability distributions
+    # Simulating common clinical patterns
+    disease_patterns = {
+        "oct_8class": {
+            "Normal": [0.85, 0.05, 0.03, 0.02, 0.02, 0.01, 0.01, 0.01],
+            "Diabetic Macular Edema (DME)": [0.08, 0.72, 0.05, 0.04, 0.03, 0.03, 0.03, 0.02],
+            "Drusen": [0.12, 0.04, 0.68, 0.06, 0.04, 0.03, 0.02, 0.01],
+            "Choroidal Neovascularization (CNV)": [0.05, 0.06, 0.08, 0.74, 0.03, 0.02, 0.01, 0.01],
+            "Age-related Macular Degeneration (AMD)": [0.06, 0.05, 0.15, 0.08, 0.58, 0.04, 0.02, 0.02],
+            "Macular Hole": [0.04, 0.03, 0.02, 0.03, 0.02, 0.82, 0.02, 0.02],
+            "Central Serous Retinopathy (CSR)": [0.05, 0.04, 0.03, 0.02, 0.03, 0.02, 0.76, 0.05],
+            "Epiretinal Membrane (ERM)": [0.06, 0.03, 0.02, 0.02, 0.03, 0.03, 0.04, 0.77]
+        },
+        "eye_disease_6class": {
+            "Normal": [0.88, 0.04, 0.03, 0.02, 0.02, 0.01],
+            "Glaucoma": [0.06, 0.78, 0.05, 0.04, 0.04, 0.03],
+            "Cataract": [0.05, 0.04, 0.82, 0.03, 0.03, 0.03],
+            "Diabetic Retinopathy": [0.04, 0.05, 0.03, 0.81, 0.04, 0.03],
+            "Macular Degeneration": [0.07, 0.06, 0.04, 0.05, 0.72, 0.06],
+            "Hypertensive Retinopathy": [0.05, 0.08, 0.03, 0.06, 0.05, 0.73]
+        }
+    }
     
-    # Normalize
+    # Randomly select a primary disease pattern
+    pattern_key = model_type
+    disease_name = random.choice(list(disease_patterns[pattern_key].keys()))
+    base_confidences = disease_patterns[pattern_key][disease_name].copy()
+    
+    # Add small random variations to make it realistic
+    confidences = [max(0.001, conf + random.uniform(-0.03, 0.03)) for conf in base_confidences]
+    
+    # Re-normalize to sum to 1.0
     total = sum(confidences)
     confidences = [c / total for c in confidences]
     
