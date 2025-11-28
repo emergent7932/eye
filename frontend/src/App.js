@@ -26,7 +26,6 @@ const Home = () => {
   const [predictions, setPredictions] = useState([]);
   const [stats, setStats] = useState(null);
   const [showHistory, setShowHistory] = useState(false);
-  const [show3DModel, setShow3DModel] = useState(false);
 
   useEffect(() => {
     fetchPredictions();
