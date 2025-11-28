@@ -531,7 +531,7 @@ const Home = () => {
                 const y = Math.random() * size;
                 const radius = Math.random() * 15;
                 ctx.arc(x, y, radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(210, 180, 180, ${Math.random() * 0.05})`; 
+                ctx.fillStyle = 'rgba(210, 180, 180, ' + (Math.random() * 0.05) + ')'; 
                 ctx.fill();
             }
 
