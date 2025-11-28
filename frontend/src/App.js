@@ -143,16 +143,6 @@ const Home = () => {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => setShow3DModel(true)}
-                className="border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10"
-                data-testid="view-3d-model-btn"
-              >
-                <Scan className="w-4 h-4 mr-2" />
-                View 3D Eye Model
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
                 onClick={() => setShowHistory(true)}
                 className="border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10"
                 data-testid="view-history-btn"
